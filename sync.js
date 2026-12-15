@@ -54,7 +54,7 @@
   window.addEventListener("online",sync);window.addEventListener("focus",()=>{if(user&&!busy)sync()});document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&user)sync()});setInterval(()=>{if(user&&document.visibilityState==="visible")sync()},15000);
   if(!configured){statusUpdate("Mode local · serveur à configurer");refreshAccount();return;}
   statusUpdate("Connexion au service…","pending");
-  const sdk=document.createElement("script");sdk.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sdk.async=true;
+  const sdk=document.createElement("script");sdk.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0";sdk.async=true;
   sdk.onerror=()=>{statusUpdate("Service indisponible · mode local","pending");refreshAccount()};
   sdk.onload=()=>{try{client=window.supabase.createClient(config.url,config.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>sessionChanged(session),0)});client.auth.getSession().then(({data:state,error:err})=>{if(err)throw err;sessionChanged(state.session);if(!state.session)statusUpdate("Mode local · non connecté");refreshAccount()}).catch(()=>{statusUpdate("Connexion indisponible · mode local","pending");refreshAccount()})}catch{statusUpdate("Configuration indisponible · mode local","pending");refreshAccount()}};
   document.head.append(sdk);
