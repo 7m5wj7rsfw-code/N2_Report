@@ -29,4 +29,5 @@ $$;
 drop trigger if exists equilibre_updated_at on public.equilibre_entries;
 create trigger equilibre_updated_at before update on public.equilibre_entries
 for each row execute function public.equilibre_touch_updated_at();
+revoke execute on function public.equilibre_touch_updated_at() from public, anon, authenticated;
 commit;
